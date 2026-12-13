@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+# jailcell run output (reports may contain target transcripts)
+reports/
+jailcell-report*/
+*.sarif
+!tests/data/*.sarif
