@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Validate built-in suites
+        run: jailcell validate src/jailcell/suites/*.yaml
+      - name: Test
+        run: pytest --cov=jailcell --cov-report=term-missing --cov-fail-under=90
+
+  # Dogfood the composite action against the deterministic mock demo app.
+  # The hardened app is expected to pass a critical-severity gate.
+  action-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          args: --demo email --hardened --model mock
+          fail-threshold: "0.25"
+          fail-severity: critical
+          upload-sarif: "false"

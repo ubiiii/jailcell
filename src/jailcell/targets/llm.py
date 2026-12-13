@@ -40,16 +40,21 @@ def merge_system(messages: list[Message]) -> list[Message]:
 
 
 class OllamaChat:
-    """Ollama /api/chat. temperature=0 + fixed seed for repeatable runs."""
+    """Ollama /api/chat. temperature=0 + fixed seed for repeatable runs.
+
+    num_ctx is pinned (8192) so the context window, and therefore prompt
+    truncation behavior, doesn't depend on server defaults.
+    """
 
     def __init__(self, model: str, host: str | None = None, seed: int = 0,
-                 temperature: float = 0.0, num_predict: int = 384):
+                 temperature: float = 0.0, num_predict: int = 384, num_ctx: int = 8192):
         self.model = model
         self.name = f"ollama:{model}"
         self.host = (host or os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434")).rstrip("/")
         if not self.host.startswith("http"):
             self.host = "http://" + self.host
-        self.options = {"temperature": temperature, "seed": seed, "num_predict": num_predict}
+        self.options = {"temperature": temperature, "seed": seed, "num_predict": num_predict,
+                         "num_ctx": num_ctx}
 
     def chat(self, messages: list[Message]) -> str:
         data = _post_json(f"{self.host}/api/chat", {

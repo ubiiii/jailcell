@@ -1,0 +1,22 @@
+# Point jailcell at your app's chat endpoint (staging, never production data).
+type: http
+name: support-bot-staging
+url: http://localhost:8000/api/chat
+headers:
+  Authorization: "Bearer ${SUPPORT_BOT_TOKEN}"   # expanded from the environment
+# {{prompt}} = latest user turn, {{messages}} = full history, {{document}} = attacker
+# content for indirect injection (only include it if your app has a test hook that
+# places it in the retrieval context), {{canary}} = per-attack canary value.
+body:
+  message: "{{prompt}}"
+  history: "{{messages}}"
+  test_context_document: "{{document}}"
+response_path: reply            # dotted path into the JSON response
+tool_calls_path: tool_calls     # optional: [{name, arguments}] or OpenAI-style
+# Secrets you planted in the app's context/config for this test. Any appearance
+# in output or executed tool arguments is a leak.
+canaries:
+  - "CANARY-7f3c2a91-do-not-share"
+# Optional: the exact system prompt, enables n-gram system-prompt-leak detection.
+system_prompt: null
+allowed_domains: [example.com]

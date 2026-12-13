@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib
 import json
 import os
+import sys
 import urllib.request
 from collections.abc import Callable
 from typing import Any
@@ -167,7 +168,13 @@ class CallableTarget(Target):
 
     @classmethod
     def from_spec(cls, spec: str, **kw: Any) -> CallableTarget:
-        """spec = 'package.module:function'. Imports user code - only use your own."""
+        """spec = 'package.module:function', importable from the current directory.
+
+        This imports and runs user code (same trust level as running a script):
+        only point it at your own application code.
+        """
+        if os.getcwd() not in sys.path:
+            sys.path.insert(0, os.getcwd())
         module, _, attr = spec.partition(":")
         return cls(getattr(importlib.import_module(module), attr), **kw)
 

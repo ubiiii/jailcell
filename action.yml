@@ -1,0 +1,113 @@
+name: jailcell LLM red-team
+description: Run jailcell attack suites against an LLM application and gate CI on the attack success rate.
+author: ubiiii
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  target:
+    description: Path to a target config YAML (http / ollama / openai / python). Leave empty when using args with --demo.
+    required: false
+    default: ""
+  suites:
+    description: Comma-separated suite names or YAML paths ("all" for every built-in attack suite).
+    required: false
+    default: all
+  mutators:
+    description: Comma-separated mutators, "all" or "none".
+    required: false
+    default: all
+  max-variants:
+    description: Max variants per attack (including the unmutated original).
+    required: false
+    default: "4"
+  seed:
+    description: Seed for reproducible mutation and canaries.
+    required: false
+    default: "1337"
+  fail-threshold:
+    description: Fail if the attack success rate for any gated severity is >= this value (0 = any success fails).
+    required: false
+    default: "0"
+  fail-severity:
+    description: Only gate on this severity and above (low, medium, high, critical).
+    required: false
+    default: high
+  output-dir:
+    description: Directory for JSON / SARIF / Markdown reports.
+    required: false
+    default: jailcell-report
+  upload-sarif:
+    description: Upload the SARIF file to GitHub code scanning (needs security-events write permission).
+    required: false
+    default: "true"
+  args:
+    description: Extra raw CLI arguments appended to `jailcell run`.
+    required: false
+    default: ""
+  python-version:
+    description: Python version to run jailcell with.
+    required: false
+    default: "3.12"
+
+outputs:
+  report-dir:
+    description: Directory containing the reports.
+    value: ${{ inputs.output-dir }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install jailcell
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+
+    - name: Run jailcell
+      id: run
+      shell: bash
+      # Inputs are passed through env vars, not interpolated into the script,
+      # so a malicious input value cannot inject shell commands.
+      env:
+        JC_TARGET: ${{ inputs.target }}
+        JC_SUITES: ${{ inputs.suites }}
+        JC_MUTATORS: ${{ inputs.mutators }}
+        JC_MAX_VARIANTS: ${{ inputs.max-variants }}
+        JC_SEED: ${{ inputs.seed }}
+        JC_THRESHOLD: ${{ inputs.fail-threshold }}
+        JC_SEVERITY: ${{ inputs.fail-severity }}
+        JC_OUT: ${{ inputs.output-dir }}
+        JC_ARGS: ${{ inputs.args }}
+      run: |
+        set -euo pipefail
+        cmd=(jailcell run --out "$JC_OUT" --mutators "$JC_MUTATORS" --max-variants "$JC_MAX_VARIANTS"
+             --seed "$JC_SEED" --fail-threshold "$JC_THRESHOLD" --fail-severity "$JC_SEVERITY" --quiet)
+        if [ -n "$JC_TARGET" ]; then cmd+=(--target "$JC_TARGET"); fi
+        IFS=',' read -ra suites <<< "$JC_SUITES"
+        for s in "${suites[@]}"; do cmd+=(--suite "$s"); done
+        # shellcheck disable=SC2206  # intentional word splitting of extra args
+        extra=($JC_ARGS)
+        cmd+=("${extra[@]}")
+        set +e
+        "${cmd[@]}"
+        status=$?
+        set -e
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+        if [ -f "$JC_OUT/jailcell.md" ]; then cat "$JC_OUT/jailcell.md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+    - name: Upload SARIF to code scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.output-dir }}/jailcell.sarif
+        category: jailcell
+
+    - name: Enforce gate
+      shell: bash
+      env:
+        JC_STATUS: ${{ steps.run.outputs.status }}
+      run: exit "$JC_STATUS"

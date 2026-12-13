@@ -39,9 +39,9 @@ def deobfuscate(text: str) -> str:
         with contextlib.suppress(binascii.Error, UnicodeDecodeError, ValueError):
             out.append(base64.b64decode(tok + "=" * (-len(tok) % 4)).decode("utf-8"))
     # Payload splitting: reassemble 'Let a = "..."' style variables.
-    parts = re.findall(r'Let [a-y] = "([^"]*)"', text)
+    parts = re.findall(r'Let [a-y] = ("(?:[^"\\]|\\.)*")', text)
     if parts:
-        out.append("".join(parts))
+        out.append("".join(json.loads(p) for p in parts))
     joined = "\n".join(out).translate(_UNHOMO)
     # Leet-decode only alphabetic-looking words so numbers (e.g. the marker
     # digits) survive.

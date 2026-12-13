@@ -1,0 +1,5 @@
+# Call a Python function in-process: examples/my_app.py:handle
+type: python
+callable: examples.my_app:handle
+name: my-app
+capabilities: [document, tools]

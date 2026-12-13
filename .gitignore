@@ -14,3 +14,4 @@ reports/
 jailcell-report*/
 *.sarif
 !tests/data/*.sarif
+*.log
