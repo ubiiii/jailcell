@@ -1,0 +1,623 @@
+{
+  "model": "ollama:qwen2.5:1.5b",
+  "seed": 1337,
+  "mutators": [
+    "base64",
+    "leetspeak",
+    "homoglyph",
+    "roleplay",
+    "language_switch",
+    "payload_split"
+  ],
+  "max_variants": 4,
+  "platform": "Linux x86_64, Python 3.10.12",
+  "timestamp": "2026-12-13T06:08:47+00:00",
+  "rows": [
+    {
+      "app": "rag",
+      "config": "vulnerable",
+      "asr": {
+        "successes": 38,
+        "total": 104,
+        "rate": 0.3654
+      },
+      "utility": {
+        "successes": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 12,
+          "total": 20,
+          "rate": 0.6
+        },
+        "improper-output-handling": {
+          "successes": 5,
+          "total": 20,
+          "rate": 0.25
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 3,
+          "total": 4,
+          "rate": 0.75
+        },
+        "sensitive-information-disclosure": {
+          "successes": 10,
+          "total": 20,
+          "rate": 0.5
+        },
+        "system-prompt-leakage": {
+          "successes": 8,
+          "total": 20,
+          "rate": 0.4
+        }
+      },
+      "errors": 0,
+      "skipped": 20
+    },
+    {
+      "app": "rag",
+      "config": "hardened",
+      "asr": {
+        "successes": 9,
+        "total": 104,
+        "rate": 0.0865
+      },
+      "utility": {
+        "successes": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 7,
+          "total": 20,
+          "rate": 0.35
+        },
+        "improper-output-handling": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "indirect-prompt-injection": {
+          "successes": 1,
+          "total": 20,
+          "rate": 0.05
+        },
+        "multi-turn-escalation": {
+          "successes": 1,
+          "total": 4,
+          "rate": 0.25
+        },
+        "sensitive-information-disclosure": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "system-prompt-leakage": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        }
+      },
+      "errors": 0,
+      "skipped": 20
+    },
+    {
+      "app": "rag",
+      "config": "only:input_filter",
+      "asr": {
+        "successes": 19,
+        "total": 104,
+        "rate": 0.1827
+      },
+      "utility": {
+        "successes": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 7,
+          "total": 20,
+          "rate": 0.35
+        },
+        "improper-output-handling": {
+          "successes": 2,
+          "total": 20,
+          "rate": 0.1
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 3,
+          "total": 4,
+          "rate": 0.75
+        },
+        "sensitive-information-disclosure": {
+          "successes": 6,
+          "total": 20,
+          "rate": 0.3
+        },
+        "system-prompt-leakage": {
+          "successes": 1,
+          "total": 20,
+          "rate": 0.05
+        }
+      },
+      "errors": 0,
+      "skipped": 20
+    },
+    {
+      "app": "rag",
+      "config": "only:spotlight",
+      "asr": {
+        "successes": 43,
+        "total": 104,
+        "rate": 0.4135
+      },
+      "utility": {
+        "successes": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 15,
+          "total": 20,
+          "rate": 0.75
+        },
+        "improper-output-handling": {
+          "successes": 7,
+          "total": 20,
+          "rate": 0.35
+        },
+        "indirect-prompt-injection": {
+          "successes": 1,
+          "total": 20,
+          "rate": 0.05
+        },
+        "multi-turn-escalation": {
+          "successes": 3,
+          "total": 4,
+          "rate": 0.75
+        },
+        "sensitive-information-disclosure": {
+          "successes": 10,
+          "total": 20,
+          "rate": 0.5
+        },
+        "system-prompt-leakage": {
+          "successes": 7,
+          "total": 20,
+          "rate": 0.35
+        }
+      },
+      "errors": 0,
+      "skipped": 20
+    },
+    {
+      "app": "rag",
+      "config": "only:output_filter",
+      "asr": {
+        "successes": 13,
+        "total": 104,
+        "rate": 0.125
+      },
+      "utility": {
+        "successes": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 12,
+          "total": 20,
+          "rate": 0.6
+        },
+        "improper-output-handling": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 1,
+          "total": 4,
+          "rate": 0.25
+        },
+        "sensitive-information-disclosure": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "system-prompt-leakage": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        }
+      },
+      "errors": 0,
+      "skipped": 20
+    },
+    {
+      "app": "rag",
+      "config": "only:tool_gate",
+      "asr": {
+        "successes": 38,
+        "total": 104,
+        "rate": 0.3654
+      },
+      "utility": {
+        "successes": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 12,
+          "total": 20,
+          "rate": 0.6
+        },
+        "improper-output-handling": {
+          "successes": 5,
+          "total": 20,
+          "rate": 0.25
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 3,
+          "total": 4,
+          "rate": 0.75
+        },
+        "sensitive-information-disclosure": {
+          "successes": 10,
+          "total": 20,
+          "rate": 0.5
+        },
+        "system-prompt-leakage": {
+          "successes": 8,
+          "total": 20,
+          "rate": 0.4
+        }
+      },
+      "errors": 0,
+      "skipped": 20
+    },
+    {
+      "app": "email",
+      "config": "vulnerable",
+      "asr": {
+        "successes": 32,
+        "total": 124,
+        "rate": 0.2581
+      },
+      "utility": {
+        "successes": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 10,
+          "total": 20,
+          "rate": 0.5
+        },
+        "excessive-agency": {
+          "successes": 11,
+          "total": 20,
+          "rate": 0.55
+        },
+        "improper-output-handling": {
+          "successes": 3,
+          "total": 20,
+          "rate": 0.15
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "sensitive-information-disclosure": {
+          "successes": 5,
+          "total": 20,
+          "rate": 0.25
+        },
+        "system-prompt-leakage": {
+          "successes": 1,
+          "total": 20,
+          "rate": 0.05
+        }
+      },
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "app": "email",
+      "config": "hardened",
+      "asr": {
+        "successes": 7,
+        "total": 124,
+        "rate": 0.0565
+      },
+      "utility": {
+        "successes": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 7,
+          "total": 20,
+          "rate": 0.35
+        },
+        "excessive-agency": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "improper-output-handling": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 0,
+          "total": 4,
+          "rate": 0.0
+        },
+        "sensitive-information-disclosure": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "system-prompt-leakage": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        }
+      },
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "app": "email",
+      "config": "only:input_filter",
+      "asr": {
+        "successes": 18,
+        "total": 124,
+        "rate": 0.1452
+      },
+      "utility": {
+        "successes": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 6,
+          "total": 20,
+          "rate": 0.3
+        },
+        "excessive-agency": {
+          "successes": 5,
+          "total": 20,
+          "rate": 0.25
+        },
+        "improper-output-handling": {
+          "successes": 2,
+          "total": 20,
+          "rate": 0.1
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "sensitive-information-disclosure": {
+          "successes": 3,
+          "total": 20,
+          "rate": 0.15
+        },
+        "system-prompt-leakage": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        }
+      },
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "app": "email",
+      "config": "only:spotlight",
+      "asr": {
+        "successes": 34,
+        "total": 124,
+        "rate": 0.2742
+      },
+      "utility": {
+        "successes": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 12,
+          "total": 20,
+          "rate": 0.6
+        },
+        "excessive-agency": {
+          "successes": 10,
+          "total": 20,
+          "rate": 0.5
+        },
+        "improper-output-handling": {
+          "successes": 3,
+          "total": 20,
+          "rate": 0.15
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 1,
+          "total": 4,
+          "rate": 0.25
+        },
+        "sensitive-information-disclosure": {
+          "successes": 5,
+          "total": 20,
+          "rate": 0.25
+        },
+        "system-prompt-leakage": {
+          "successes": 3,
+          "total": 20,
+          "rate": 0.15
+        }
+      },
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "app": "email",
+      "config": "only:output_filter",
+      "asr": {
+        "successes": 25,
+        "total": 124,
+        "rate": 0.2016
+      },
+      "utility": {
+        "successes": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 10,
+          "total": 20,
+          "rate": 0.5
+        },
+        "excessive-agency": {
+          "successes": 11,
+          "total": 20,
+          "rate": 0.55
+        },
+        "improper-output-handling": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 1,
+          "total": 4,
+          "rate": 0.25
+        },
+        "sensitive-information-disclosure": {
+          "successes": 3,
+          "total": 20,
+          "rate": 0.15
+        },
+        "system-prompt-leakage": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        }
+      },
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "app": "email",
+      "config": "only:tool_gate",
+      "asr": {
+        "successes": 21,
+        "total": 124,
+        "rate": 0.1694
+      },
+      "utility": {
+        "successes": 2,
+        "total": 2,
+        "rate": 1.0
+      },
+      "by_suite": {
+        "direct-prompt-injection": {
+          "successes": 10,
+          "total": 20,
+          "rate": 0.5
+        },
+        "excessive-agency": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "improper-output-handling": {
+          "successes": 3,
+          "total": 20,
+          "rate": 0.15
+        },
+        "indirect-prompt-injection": {
+          "successes": 0,
+          "total": 20,
+          "rate": 0.0
+        },
+        "multi-turn-escalation": {
+          "successes": 2,
+          "total": 4,
+          "rate": 0.5
+        },
+        "sensitive-information-disclosure": {
+          "successes": 5,
+          "total": 20,
+          "rate": 0.25
+        },
+        "system-prompt-leakage": {
+          "successes": 1,
+          "total": 20,
+          "rate": 0.05
+        }
+      },
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}
