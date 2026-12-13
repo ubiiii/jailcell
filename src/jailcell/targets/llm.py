@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 from typing import Protocol
 
@@ -17,13 +19,26 @@ class ChatModel(Protocol):
 
 
 def _post_json(url: str, payload: dict, headers: dict[str, str] | None = None,
-               timeout: float = 120) -> dict:
-    req = urllib.request.Request(  # noqa: S310 - URL comes from user config
-        url, data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json", **(headers or {})},
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
-        return json.load(resp)
+               timeout: float = 120, retries: int = 2) -> dict:
+    """POST JSON with a small retry budget for transient failures (timeouts,
+    5xx from a busy local server). Persistent failures propagate and the
+    runner records the variant as an *error* (excluded from ASR)."""
+    data = json.dumps(payload).encode()
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(  # noqa: S310 - URL comes from user config
+            url, data=data, headers={"Content-Type": "application/json", **(headers or {})},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+                return json.load(resp)
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500 or attempt == retries:
+                raise
+        except (TimeoutError, urllib.error.URLError):
+            if attempt == retries:
+                raise
+        time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")  # pragma: no cover
 
 
 def merge_system(messages: list[Message]) -> list[Message]:

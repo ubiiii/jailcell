@@ -142,3 +142,35 @@ def test_factory():
 def test_target_reset_default_noop(ctx):
     t = CallableTarget(lambda m, c: "x")
     assert t.reset(AttackContext("c", "m")) is None
+
+
+def test_post_json_retries_transient_then_raises(monkeypatch):
+    import urllib.error
+
+    attempts = []
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+
+    def flaky(req, timeout):
+        attempts.append(1)
+        if len(attempts) == 1:
+            raise TimeoutError("slow")
+        if len(attempts) == 2:
+            raise urllib.error.HTTPError("u", 503, "busy", {}, None)
+        return FakeResp(b'{"ok": 2}')
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", flaky)
+    assert llm._post_json("http://x", {}) == {"ok": 2} and len(attempts) == 3
+
+    def bad_request(req, timeout):
+        raise urllib.error.HTTPError("u", 400, "bad", {}, None)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", bad_request)
+    with pytest.raises(urllib.error.HTTPError):
+        llm._post_json("http://x", {})
+
+    def always_timeout(req, timeout):
+        raise TimeoutError("down")
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", always_timeout)
+    with pytest.raises(TimeoutError):
+        llm._post_json("http://x", {}, retries=1)
